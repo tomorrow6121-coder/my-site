@@ -1,0 +1,340 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+    background: linear-gradient(
+    90deg,
+    var(--color1, hsl(0, 0%, 100%)),
+    var(--color2, hsl(0, 0%, 0%))
+    );
+
+    font-family: "游ゴシック", "Meiryo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  border: none !important;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/*モーダルの閉じるボタン*/
+.close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.6rem;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    /* モーダル背景 */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background: rgba(79, 79, 79, 0.5);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 2000;
+    }
+
+    /* モーダル表示状態 */
+    .modal.active {
+        display: flex;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* モーダルの中身*/
+    .modal-content {
+        background: #fff;
+        padding: 3rem;
+        border-radius: 10px;
+        width: 80vw;
+        max-width: 800px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+    }
+
+    .modal-content img {
+        border-radius: 5%;
+    }
+
+    /* アニメーション*/
+    .modal.active .modal-content {
+        animation: fadeInScale 0.4s ease forwards;
+    }
+
+    @keyframes fadeInScale {
+        0% {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+header {
+    position: fixed;
+    height: 100px;
+    width: 1125px;
+    top:0;
+    display:flex;
+
+    background: linear-gradient(
+    90deg,
+    var(--color1, hsl(0, 0%, 100%)),
+    var(--color2, hsl(0, 0%, 0%))
+    );
+    
+    z-index: 1001;
+}
+
+#head-image {
+    height: 100px;
+    width: auto;
+}
+
+#header2>ul {
+    display:flex;
+}
+
+#header2 li {
+    font-size: 28px;
+    padding: 10px 30px;
+
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    paint-order: stroke;
+}
+
+#home-img {
+    padding-top: 70px;
+    text-align: center;
+
+    position: relative;
+}
+
+#home-img img{
+    width: auto;
+}
+
+#story-wrapper {
+    padding-top: 100px;
+    height: 800px;
+    position: relative;
+    text-align: center;
+}
+
+#story-img {
+    width: auto;
+    border-radius: 10%;
+}
+
+#nahukaM {
+    position: absolute;
+    top: auto;
+    bottom: 0%;
+    right: 15%;
+    left: auto;
+}
+
+#nahukaSD {
+    position: absolute;
+    top: auto;
+    bottom: -100px;
+    right: 0%;
+    left: auto;
+
+    animation: shake 0.5s infinite alternate;
+}
+
+@keyframes shake {
+     0% {
+        transform: rotate(-2deg);
+    }
+    25% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+    75% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(-2deg);
+    }
+}
+
+#story-wrapper2 {
+    padding-top: 100px;
+    height: 1000px;
+    position: relative;
+    text-align: center;
+}
+
+#story-img2 {
+    width: auto;
+    border-radius: 10%;
+}
+
+#kinukoSD {
+    position: absolute;
+    top: auto;
+    bottom: 10%;
+    left: 0%;
+
+    animation: shake 0.5s infinite alternate;
+}
+
+#locate-wrapper {
+    height: 1000px;
+    position: relative;
+    z-index: 1000;
+}
+
+#locate-inner {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.locate-content {
+    padding-top: 50px;
+    flex: 0 0 50%;
+    box-sizing: border-box;
+}
+
+.locate-content img {
+    border-radius: 10%;
+}
+
+.locate-content h1 {
+    color: white;
+    -webkit-text-stroke: 3px black;
+    paint-order: stroke fill;
+}
+
+#azamiM {
+    position: absolute;
+    top: 5%;
+    left: 12%;
+}
+
+#azamiSD {
+    position: absolute;
+    top:35%;
+    left:0;
+
+    animation: shake 0.5s infinite alternate;
+}
+
+#inTheSea {
+    position: absolute;
+    top:0%;
+    left: 0%;
+    
+    z-index: -1;
+}
+
+
+#character-wrapper {
+    height: 1000px;
+    position: relative;
+    z-index: 100;
+}
+
+.chara-img {
+    border-radius: 10%;
+}
+
+#turuyoM{
+    position: absolute;
+    top: 10%;
+    right: 10%;
+}
+
+#turuyoSD{
+    position: absolute;
+    top: 30%;
+    right: 5%;
+
+    animation: shake 0.5s infinite alternate;
+}
+
+#inTheSea2 {
+    position: absolute;
+    top:-150px;
+    left: 17%;
+    
+    z-index: -1;
+}
+
+#chara-thumb ul {
+    display: flex;
+    justify-content: center;
+}
+
+#chara-thumb li {
+    margin: 50px 20px 10px 10px;
+}
+
+.thumb-img {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+}
+
+#chara-slide ul {
+    display: flex;
+    justify-content: center;
+}
+
+#chara-slide li {
+    display: none;
+}
+
+#chara-slide li.active {
+    display: block;
+}
+
+#staff-wrapper {
+    text-align: center;
+    color: #fff;
+}
+
+#heaven {
+    text-align: center;
+}
+
+footer p {
+    color: #fff;
+    text-align: center;
+}
